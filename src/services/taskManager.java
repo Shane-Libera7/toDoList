@@ -1,10 +1,11 @@
 package services;
+import java.util.ArrayList;
 import java.util.List;
 public class taskManager {
     private List<models.Task> tasks;
 
-    public taskManager(List<models.Task> tasks) {
-        this.tasks = tasks;
+    public taskManager() {
+        this.tasks = new ArrayList<>();
     }
 
     public List<models.Task> getAllTasks() {
@@ -47,7 +48,7 @@ public class taskManager {
         }
         return task;
     }
-
+    
     
 
 

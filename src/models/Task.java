@@ -50,6 +50,10 @@ public class Task{
         this.isCompleted = isCompleted;
     }
     
+    public void setAsCompleted(){
+        this.isCompleted = true;
+        
+    }
     
     public String toString() {
         return "[Task ID: " + id + ", Title: " + title + ", Description: " + description + ", Due Date: " + dueDate
