@@ -24,6 +24,9 @@ public class taskManager {
         }
         return null;
     }
+    public boolean isIdTaken(int id){
+        return tasks.stream().anyMatch(task -> task.getId() == id);
+    }
 
     public List<models.Task> getIncompleteTasks(){
         return tasks.stream().filter(task -> !task.getIsCompleted()).toList();
@@ -36,17 +39,6 @@ public class taskManager {
     }
     public void deleteTask(int id){
         tasks.removeIf(task -> task.getId() == id);
-    }
-    public models.Task updateTask(int id, String title, String description, java.time.LocalDate dueDate, boolean isCompleted){
-
-        models.Task task = getTaskById(id);
-        if(task != null){
-            task.setTitle(title);
-            task.setDescription(description);
-            task.setDueDate(dueDate);
-            task.setCompleted(isCompleted);
-        }
-        return task;
     }
     
     

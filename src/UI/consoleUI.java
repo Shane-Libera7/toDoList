@@ -7,6 +7,7 @@ import java.time.format.DateTimeFormatter;
 import models.Task;
 public class consoleUI {
     public Scanner scanner;
+    public DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
     public consoleUI() {
         scanner = new Scanner(System.in);
         taskManager taskManager = new taskManager();
@@ -30,10 +31,9 @@ public class consoleUI {
                 //prompts for input of task
                 System.out.println("Please enter the title of the task");
                 String title = scanner.nextLine();
-
                 // Formatting the date into desired way 
+
                 System.out.println("Please enter the date in the format 'DD-MM-YYYY'");
-                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
                 String dateInput = scanner.nextLine();
                 LocalDate dueDate = LocalDate.parse(dateInput, formatter);
                 System.out.println("Please enter the description");
@@ -41,6 +41,9 @@ public class consoleUI {
                 boolean isCompleted = false;
                 int numberOfTasks = taskManager.getAllTasks().size();
                 int id = numberOfTasks++;
+                if (taskManager.isIdTaken(id)){
+                    id++;
+                }
                 models.Task task = new Task(id, title, description, dueDate, isCompleted);
                 taskManager.addTask(task);
                 System.out.println("Task has been successfully added");
@@ -54,9 +57,35 @@ public class consoleUI {
                 taskManager.deleteTask(id);
                 System.out.println("Task has been removed.");
             } else if (choice == 4){
-                System.out.println(taskManager.getIncompleteTasks());
+                // Update task with input from user 
+                System.out.println(taskManager.getAllTasks());
+                //Task Selection
+                System.out.println("Please enter the ID of the task you wish to update");
+                int id = Integer.parseInt(scanner.nextLine());
+                models.Task taskToUpdate = taskManager.getTaskById(id);
+                // Edit Title 
+                System.out.println("Please Enter the new title you wish to have. If you want it to remain the same, press Enter");
+                String newTitle = scanner.nextLine();
+                if (!newTitle.isEmpty()){
+                    taskToUpdate.setTitle(newTitle);
+                }
+                // Edit Due date 
+                System.out.println("Please enter the new due date you wish to have");
+                String dateInput = scanner.nextLine();
+                if (!dateInput.isEmpty()){
+                LocalDate newDueDate = LocalDate.parse(dateInput, formatter);
+                taskToUpdate.setDueDate(newDueDate);
+                }
+
+                // Edit Description 
+                System.out.println("Please enter the new description you wish to have. If you want it to remain the same, press Enter");
+                String newDescription = scanner.nextLine();
+                if (!newDescription.isEmpty()){
+                    taskToUpdate.setDescription(newDescription);
+                }
+        
             } else if (choice == 5){
-                System.out.println(taskManager.getCompletedTasks());
+                System.out.println(taskManager.getIncompleteTasks());
             } else if (choice == 6){
                 System.out.println(taskManager.getCompletedTasks());
             } else if (choice == 7){
@@ -64,13 +93,14 @@ public class consoleUI {
                 System.out.println("Task list is now empty.");
             } else if( choice == 8){
                 System.out.println(taskManager.getAllTasks());
-                System.out.println("Please enter the ID of the task youy want to set as complete");
+                System.out.println("Please enter the ID of the task you want to set as complete");
                 int id = Integer.parseInt(scanner.nextLine());
                 models.Task taskToSet = taskManager.getTaskById(id);
                 taskToSet.setAsCompleted();
+                System.out.println("Task has officially been set as completed");
             }
             else {
-                System.out.println("Incorrect input, please enter a number from 1-7");
+                System.out.println("Incorrect input, please enter a number from 1-8");
                 
             }
         }
